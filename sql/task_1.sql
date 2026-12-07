@@ -53,3 +53,31 @@ WHERE "Utbildningsområde" = 'Data/IT'
     AND "Beslut" = 'Avslag'
 GROUP BY "Utbildningsnamn"
 ORDER BY  rejected_applications DESC;
+
+-- Task 1f
+-- Granted applications by provider and education name within Data/IT
+
+SELECT
+    "Utbildningsanordnare administrativ enhet",
+    "Utbildningsnamn",
+     COUNT(*) AS granted_applications
+FROM staging.applications
+WHERE "Utbildningsområde" = 'Data/IT'
+    AND "Beslut" = 'Beviljad'
+GROUP BY "Utbildningsanordnare administrativ enhet",
+"Utbildningsnamn"
+ORDER BY granted_applications DESC;
+
+-- Task 1g
+-- Top 5 counties by granted applications
+
+SELECT
+    "Län",
+        COUNT(*) AS granted_applications
+FROM staging.applications
+WHERE "Beslut" = 'Beviljad'
+    AND NOT ("Län" = 'Flera kommnuner')
+GROUP BY "Län"
+ORDER BY granted_applications DESC
+LIMIT 5;
+
