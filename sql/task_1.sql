@@ -19,3 +19,13 @@ WHERE "Beslut" = 'Beviljad'
 GROUP BY "Utbildningsområde"
 ORDER BY  granted_applications DESC;
 
+-- Task 1c 
+-- Number of rejected applications per education area
+
+SELECT
+    "Utbildningsområde",
+     COUNT(*) AS rejected_applications
+FROM staging.applications
+WHERE "Beslut" = 'Avslag'
+GROUP BY "Utbildningsområde"
+ORDER BY  rejected_applications DESC;
