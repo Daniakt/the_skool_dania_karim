@@ -29,3 +29,27 @@ FROM staging.applications
 WHERE "Beslut" = 'Avslag'
 GROUP BY "Utbildningsområde"
 ORDER BY  rejected_applications DESC;
+
+-- Task 1d
+-- Granted applications by education name within Data/IT
+
+SELECT
+    "Utbildningsnamn",
+     COUNT(*) AS granted_applications
+FROM staging.applications
+WHERE "Utbildningsområde" = 'Data/IT'
+    AND "Beslut" = 'Beviljad'
+GROUP BY "Utbildningsnamn"
+ORDER BY  granted_applications DESC;
+
+-- Task 1e
+-- Number of rejected applications by education name within Data/IT
+
+SELECT
+    "Utbildningsnamn",
+     COUNT(*) AS rejected_applications
+FROM staging.applications
+WHERE "Utbildningsområde" = 'Data/IT'
+    AND "Beslut" = 'Avslag'
+GROUP BY "Utbildningsnamn"
+ORDER BY  rejected_applications DESC;
