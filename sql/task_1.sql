@@ -98,3 +98,23 @@ SELECT
     FROM staging.applications
     GROUP BY "Utbildningsområde"
     ORDER BY "Utbildningsområde";
+
+-- Task 1i
+-- Number of applications with AI in the education name
+
+SELECT
+    COUNT(*) AS ai_applications
+FROM staging.applications
+WHERE regexp_matches(
+    UPPER("Utbildningsnamn"),
+    '\bAI\b'
+);
+
+-- List of education names containing AI
+SELECT 
+    "Utbildningsnamn"
+FROM staging.applications
+WHERE regexp_matches(
+    UPPER("Utbildningsnamn"),
+    '\bAI\b'
+);
