@@ -81,3 +81,20 @@ GROUP BY "Län"
 ORDER BY granted_applications DESC
 LIMIT 5;
 
+-- Task 1h
+-- Percentage of distance and on-site education per education area
+
+SELECT
+    "Utbildningsområde",
+    COUNT(*) AS total_applications,
+    ROUND(
+        COUNT(*) FILTER (WHERE "Studieform" = 'Distans')
+        * 100.0 / COUNT(*), 2
+    ) AS "distance %",
+    ROUND(
+        COUNT(*) FILTER (WHERE "Studieform" = 'Bunden')
+        * 100.0 / COUNT(*), 2
+    ) AS "on site %"
+    FROM staging.applications
+    GROUP BY "Utbildningsområde"
+    ORDER BY "Utbildningsområde";
