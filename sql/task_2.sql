@@ -20,6 +20,7 @@ ORDER BY education_rank;
 -- Kan vara bra för skolan att veta och titta vidare på varför det är så.
 
 -- Education names with granted and rejected applications
+
 SELECT "Utbildningsnamn"
 FROM staging.applications
 WHERE "Utbildningsområde" = 'Data/IT'
@@ -38,6 +39,7 @@ WHERE "Utbildningsområde" = 'Data/IT'
 -- Kan vara bra att veta för att planera framtida utbildningar inom Python.
 
 -- Number of granted applications containing Python
+
 SELECT
     COUNT(*) AS python_applications
 FROM staging.applications
