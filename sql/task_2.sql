@@ -9,11 +9,11 @@ SELECT
     "Beviljade platser totalt",
     RANK() OVER (
         ORDER BY "Beviljade platser totalt" DESC
-    ) AS education_rank
+    ) AS "Education rank"
 FROM staging.applications
 WHERE "Utbildningsområde" = 'Data/IT'
     AND "Beslut" = 'Beviljad'
-ORDER BY education_rank;
+ORDER BY "Education rank";
 
 -- Task 2b - Set operations
 -- Fråga: Vilka utbildningsnamn inom Data/IT finns med i både beviljade och avslagna ansökningar?
@@ -41,10 +41,10 @@ WHERE "Utbildningsområde" = 'Data/IT'
 -- Number of granted applications containing Python
 
 SELECT
-    COUNT(*) AS python_applications
+    COUNT(*) AS "Python applications"
 FROM staging.applications
 WHERE "Beslut" ='Beviljad'
     AND regexp_matches(
         UPPER("Utbildningsnamn"),
-        '\bPYTHON\b'
+        'PYTHON'
     );
